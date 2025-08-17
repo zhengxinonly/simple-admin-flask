@@ -1,0 +1,156 @@
+[project]
+name = "simple-admin-flask"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "flask>=3.1.1",
+    "flask-cors>=6.0.1",
+    "flask-jwt-extended>=4.7.1",
+    "flask-migrate>=4.1.0",
+    "flask-sqlalchemy>=3.1.1",
+    "loguru>=0.7.3",
+    "pymysql>=1.1.1",
+    "redis>=6.2.0",
+]
+
+[tool.ruff]
+# 排除某些文件或目录
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+]
+# 设置行长度
+line-length = 88
+
+[tool.ruff.lint]
+# 启用 isort 规则和其他代码质量规则
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.isort]
+# 已知的第一方模块
+known-first-party = ["apps"]
+# 已知的第三方模块
+known-third-party = [
+    "flask",
+    "flask_cors",
+    "flask_jwt_extended",
+    "flask_migrate",
+    "flask_sqlalchemy",
+    "loguru",
+    "pymysql",
+    "redis",
+]
+# 导入分组
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder"
+]
+# 在不同分组之间添加空行
+split-on-trailing-comma = true
+# 强制单行导入
+force-single-line = false
+# 在 from 导入中使用括号
+force-wrap-aliases = true
+
+[tool.ruff.format]
+# 使用双引号
+quote-style = "double"
+# 缩进样式
+indent-style = "space"
+# 跳过魔术尾随逗号
+skip-magic-trailing-comma = false
+# 行结束符
+line-ending = "auto"
+# 文档字符串代码格式
+docstring-code-format = false
+# 文档字符串代码行长度
+docstring-code-line-length = "dynamic"
+
+[tool.commitizen]
+name = "cz_customize"
+version = "0.1.0"
+tag_format = "v$version"
+version_files = [
+    "pyproject.toml:version"
+]
+style = [
+    ["qmark", "fg:#ff9d00 bold"],
+    ["question", "bold"],
+    ["answer", "fg:#ff9d00 bold"],
+    ["pointer", "fg:#ff9d00 bold"],
+    ["highlighted", "fg:#ff9d00 bold"],
+    ["selected", "fg:#cc5454"],
+    ["separator", "fg:#cc5454"],
+    ["instruction", ""],
+    ["text", ""],
+    ["disabled", "fg:#858585 italic"]
+]
+
+[tool.commitizen.customize]
+message_template = "{{change_type}}{% if scope %}({{scope}}){% endif %}:{% if subject %} {{subject}}{% endif %} {% if footer %} {{footer}}{% endif %}"
+example = "feature: this feature enable customize through config file"
+schema = "<type>: <body>"
+schema_pattern = "(feat|fix|docs|style|refactor|perf|test|chore|ci|build|build).*?:(\\s.*)"
+bump_pattern = "^(break|new|fix|hotfix)"
+bump_map = { "break" = "MAJOR", "new" = "MINOR", "fix" = "PATCH", "hotfix" = "PATCH" }
+change_type_order = ["BREAKING CHANGE", "feat", "fix", "refactor", "perf"]
+info_path = "cz_customize_info.txt"
+info = """
+This is customized info
+"""
+commit_parser = "^(?P<change_type>feat|fix|docs|style|refactor|perf|test|chore|ci|build|build).*?:\\s(?P<message>.*)?"
+changelog_pattern = "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|build)?(!)?"
+change_type_map = { "feature" = "Feat", "bug fix" = "Fix" }
+
+
+# 自定义提交指令
+[[tool.commitizen.customize.questions]]
+type = "list"
+name = "change_type"
+choices = [
+    { value = "feat", name = "feat: 新功能" },
+    { value = "fix", name = "fix: 修复 bug" },
+    { value = "docs", name = "docs: 文档的修改" },
+    { value = "style", name = "style: 格式化变动，不影响代码逻辑" },
+    { value = "refactor", name = "refactor: 重构，即不是新增功能，也不是修改 bug 的代码变动" },
+    { value = "perf", name = "perf: 性能优化" },
+    { value = "test", name = "test: 增加测试" },
+    { value = "chore", name = "chore: 构建过程或辅助工具的变动" },
+    { value = "revert", name = "revert: 回退" },
+    { value = "ci", name = "ci: CI/CD 相关" },
+    { value = "build", name = "build: 打包" },
+]
+# choices = ["feature", "fix"]  # short version
+message = "请选择提交类型："
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "scope"
+message = "请输入修改内容的范围（可选）："
+
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "subject"
+message = "请输入简要描述（必填）："
+
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "body"
+message = "请输入详细描述（可选）："
+
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "footer"
+message = "请输入需要关闭的 issue（可选）："
