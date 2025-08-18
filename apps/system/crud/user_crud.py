@@ -2,15 +2,19 @@ from sqlalchemy import text
 
 from apps.common.utils.page import Page
 from apps.system.extentions import db
+from apps.system.orms import AreaORM, RoleORM, UserORM
 
 
-class BaseRepo:
-    def __init__(self, orm):
-        self._orm = orm
-        self._init_q = db.select(self._orm)
+class BaseCrud:
+    _orm = None
 
-    def get_by_id(self, _id):
-        return self._orm.query.get(_id)
+    @classmethod
+    def _init_q(cls):
+        return db.select(cls._orm)
+
+    @classmethod
+    def get_by_id(cls, _id):
+        return cls._orm.query.get(_id)
 
     @staticmethod
     def exec_text_sql(sql):
@@ -20,23 +24,30 @@ class BaseRepo:
     def exec_search_sql(q):
         return db.session.execute(q)
 
-    def get_query_q(self):
-        return self._init_q
+    @classmethod
+    def get_query_q(cls):
+        return cls._init_q()
 
-    def paginate(self, _q=None, page=None):
+    @classmethod
+    def paginate(cls, _q=None, page=None):
         if page is None:
             page = Page()
-        q = self._init_q if _q is None else _q
+        q = cls._init_q() if _q is None else _q
         return db.paginate(q, page=page.page, per_page=page.per_page, error_out=False)
 
 
-class UserRepo(BaseRepo):
-    def find_user_by_mobile(self, mobile):
-        q = self._init_q.where(self._orm.mobile == mobile)
-        return self.exec_search_sql(q).scalar()
+class UserCrud(BaseCrud):
+    _orm = UserORM
+
+    @classmethod
+    def find_user_by_mobile(cls, mobile):
+        q = cls._init_q().where(cls._orm.mobile == mobile)
+        return cls.exec_search_sql(q).scalar()
 
 
-class AreaRepo(BaseRepo):
+class AreaCrud(BaseCrud):
+    _orm = AreaORM
+
     @staticmethod
     def get_province():
         sql = "select distinct p_code, p_name from cms_area order by p_code"
@@ -62,5 +73,5 @@ class AreaRepo(BaseRepo):
         return r.all()
 
 
-class RoleRepo(BaseRepo):
-    pass
+class RoleCrud(BaseCrud):
+    _orm = RoleORM

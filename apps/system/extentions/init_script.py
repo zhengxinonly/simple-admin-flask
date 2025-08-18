@@ -444,15 +444,15 @@ def register_script(app: Flask):
 
     def test_sql():
         from apps.common.utils.responses import JsonResponse
+        from apps.system.crud import userRepo
         from apps.system.orms import UserORM
-        from apps.system.repository import userRepo
 
         # exec text sql
         # rets = db.session.execute(
         #     sqa.text("select distinct p_code, p_name from cms_area order by p_code")
         # ).all()
         # print(dict(rets))
-        # from apps.system.repository import userRepo
+        # from apps.system.crud import userRepo
         #
         # user: UserORM = userRepo.find_user_by_phone("18273174909")
         # print(user)

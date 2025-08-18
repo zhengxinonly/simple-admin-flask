@@ -1,9 +1,9 @@
 from flask import request
 
 from ...common.utils.responses import JsonResponse
+from ..crud import RoleCrud
 from ..extentions import db
 from ..orms import RightsORM, RoleORM
-from ..repository import roleRepo
 from . import system_api
 
 
@@ -11,13 +11,13 @@ from . import system_api
 def get_roles():
     req_args = request.args
 
-    q = roleRepo.get_query_q()
+    q = RoleCrud.get_query_q()
 
     if name := req_args.get("name"):
         q = q.where(RoleORM.name.like(f"%{name}%"))
 
     # q = q.order_by(RoleORM.create_time.desc())
-    pages = roleRepo.paginate(q)
+    pages = RoleCrud.paginate(q)
 
     return JsonResponse().set_table(pages).ok()
 
@@ -32,21 +32,21 @@ def post_role():
 @system_api.put("/role")
 def put_role():
     data = request.json
-    role: RoleORM = roleRepo.get_by_id(data.get("id"))
+    role: RoleORM = RoleCrud.get_by_id(data.get("id"))
     role.update(data)
     return JsonResponse().set_msg("修改角色信息成功").ok()
 
 
 @system_api.delete("/role/<_id>")
 def delete_role(_id):
-    role: RoleORM = roleRepo.get_by_id(_id)
+    role: RoleORM = RoleCrud.get_by_id(_id)
     role.delete()
     return JsonResponse().set_msg("删除角色成功").ok()
 
 
 @system_api.get("/role/<_id>")
 def get_user(_id):
-    role = roleRepo.get_by_id(_id)
+    role = RoleCrud.get_by_id(_id)
     return JsonResponse().set_body(role.as_json()).ok()
 
 

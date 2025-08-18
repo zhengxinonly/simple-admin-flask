@@ -7,7 +7,7 @@ from flask_jwt_extended import (
 )
 
 from apps.common.utils.responses import JsonResponse
-from apps.system.repository import userRepo
+from apps.system.crud import UserCrud
 
 from ..orms import UserORM
 from . import system_api
@@ -16,7 +16,7 @@ from . import system_api
 @system_api.post("/auth/login")
 def post_login():
     data = request.json
-    user: UserORM = userRepo.find_user_by_mobile(data.get("mobile"))
+    user: UserORM = UserCrud.find_user_by_mobile(data.get("mobile"))
     if not user:
         return JsonResponse().set_msg("手机号码不存在").failure()
     _flag = user.check_password(data.get("password"))
@@ -52,14 +52,15 @@ def post_login():
 def post_signup():
     data = request.json
 
-    user: UserORM = userRepo.find_user_by_phone(data.get("phone"))
+    user: UserORM = UserCrud.find_user_by_mobile(data.get("phone"))
     if user:
         return JsonResponse().set_msg("用户已经存在").failure()
 
+    user: UserORM = UserORM.create_without_save(data)
     # 密码加密
-    data["password"] = userRepo.encrypt_password(data.get("password"))
+    user.password = data["password"]
+    user.save()
 
-    user: UserORM = UserORM.create(data)
     return user.as_json()
 
 

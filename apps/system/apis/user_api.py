@@ -3,8 +3,8 @@ from flask import request
 from apps.system.extentions import db
 
 from ...common.utils.responses import JsonResponse
+from ..crud import UserCrud
 from ..orms import DepartmentORM, RoleORM, UserORM
-from ..repository import userRepo
 from . import system_api
 
 
@@ -12,7 +12,7 @@ from . import system_api
 def get_users():
     req_args = request.args
 
-    q = userRepo.get_query_q()
+    q = UserCrud.get_query_q()
 
     if phone := req_args.get("phone"):
         q = q.where(UserORM.phone.like(f"%{phone}%"))
@@ -22,7 +22,7 @@ def get_users():
         q = q.where(UserORM.username.like(f"%{username}%"))
 
     q = q.order_by(UserORM.create_at.desc())
-    pages = userRepo.paginate(q)
+    pages = UserCrud.paginate(q)
     ret = []
     for item in pages.items:
         d = item.as_json()
@@ -41,7 +41,7 @@ def get_users():
 @system_api.post("/user")
 def post_user():
     data = request.json
-    user: UserORM = userRepo.find_user_by_mobile(data.get("mobile"))
+    user: UserORM = UserCrud.find_user_by_mobile(data.get("mobile"))
     if user:
         return JsonResponse().set_msg("用户已经存在").failure()
     if not data.get("password_hash"):
@@ -61,7 +61,7 @@ def post_user():
 def put_user():
     data = request.json
 
-    user: UserORM = userRepo.get_by_id(data.get("id"))
+    user: UserORM = UserCrud.get_by_id(data.get("id"))
 
     password_hash = data.get("password_hash")
     del data["password_hash"]
@@ -87,14 +87,14 @@ def put_user():
 
 @system_api.delete("/user/<_id>")
 def delete_user(_id):
-    user: UserORM = userRepo.get_by_id(_id)
+    user: UserORM = UserCrud.get_by_id(_id)
     user.delete()
     return JsonResponse().set_msg("删除用户成功").ok()
 
 
 @system_api.get("/user/<_id>")
 def get_role(_id):
-    user = userRepo.get_by_id(_id)
+    user = UserCrud.get_by_id(_id)
     return JsonResponse().set_body(user.as_json()).ok()
 
 
