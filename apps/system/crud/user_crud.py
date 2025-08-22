@@ -5,10 +5,30 @@ from apps.system.extentions import db
 from apps.system.orms import AreaORM, RoleORM, UserORM
 
 
+class ClassProperty:
+    """带缓存功能的 ClassProperty，第一次计算后缓存结果"""
+
+    def __init__(self, func):
+        self.func = func
+        self.__doc__ = getattr(func, "__doc__")
+
+    def __get__(self, obj, owner):
+        # 缓存存放在类的 cache_properties 中
+        if self.func.__name__ not in owner.cache_properties:
+            value = self.func(owner)
+            owner.cache_properties[self.func.__name__] = value
+        return owner.cache_properties[self.func.__name__]
+
+
 class BaseCrud:
     _orm = None
 
-    @classmethod
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        # 为每个子类创建独立的 cache_properties 字典
+        cls.cache_properties = {}
+
+    @ClassProperty
     def _init_q(cls):
         return db.select(cls._orm)
 
@@ -26,13 +46,13 @@ class BaseCrud:
 
     @classmethod
     def get_query_q(cls):
-        return cls._init_q()
+        return cls._init_q
 
     @classmethod
     def paginate(cls, _q=None, page=None):
         if page is None:
             page = Page()
-        q = cls._init_q() if _q is None else _q
+        q = cls._init_q if _q is None else _q
         return db.paginate(q, page=page.page, per_page=page.per_page, error_out=False)
 
 
@@ -41,7 +61,7 @@ class UserCrud(BaseCrud):
 
     @classmethod
     def find_user_by_mobile(cls, mobile):
-        q = cls._init_q().where(cls._orm.mobile == mobile)
+        q = cls._init_q.where(cls._orm.mobile == mobile)
         return cls.exec_search_sql(q).scalar()
 
 

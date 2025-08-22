@@ -23,7 +23,7 @@ class UserORM(BaseORM):
     email = sqa.Column(sqa.String(64), comment="邮箱")
     avatar = sqa.Column(sqa.Text, comment="头像地址")
 
-    is_disable = sqa.Column(sqa.Boolean, default=False, comment="是否禁用")
+    enable = sqa.Column(sqa.Boolean, default=False, comment="是否启用")
     create_at = sqa.Column(
         sqa.DateTime, nullable=False, comment="创建时间", default=datetime.now
     )

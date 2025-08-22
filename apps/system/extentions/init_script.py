@@ -9,7 +9,7 @@ RIGHTS_DATA = [
         "type": "menu",
         "url": "/admin/system",
         "icon_sign": "material-symbols-light:brightness-5-outline-rounded",
-        "status": 1,
+        "enable": 1,
         "sort": 2,
         "open_type": "",
         "pid": 0,
@@ -21,7 +21,7 @@ RIGHTS_DATA = [
         "type": "path",
         "url": "/admin/system/rights",
         "icon_sign": "material-symbols-light:person-search-outline-rounded",
-        "status": 1,
+        "enable": 1,
         "sort": 3,
         "open_type": "",
         "pid": 100,
@@ -33,7 +33,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 101,
@@ -45,7 +45,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 101,
@@ -57,7 +57,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 101,
@@ -69,7 +69,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 101,
@@ -81,7 +81,7 @@ RIGHTS_DATA = [
         "type": "path",
         "url": "/admin/system/role",
         "icon_sign": "material-symbols-light:deployed-code-account-outline-sharp",
-        "status": 1,
+        "enable": 1,
         "sort": 2,
         "open_type": "",
         "pid": 100,
@@ -93,7 +93,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 106,
@@ -105,7 +105,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 106,
@@ -117,7 +117,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 106,
@@ -129,7 +129,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 106,
@@ -141,7 +141,7 @@ RIGHTS_DATA = [
         "type": "path",
         "url": "/admin/system/department",
         "icon_sign": "material-symbols-light:school-outline-rounded",
-        "status": 1,
+        "enable": 1,
         "sort": 4,
         "open_type": "",
         "pid": 100,
@@ -153,7 +153,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 111,
@@ -165,7 +165,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 111,
@@ -177,7 +177,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 111,
@@ -189,7 +189,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 111,
@@ -201,7 +201,7 @@ RIGHTS_DATA = [
         "type": "path",
         "url": "/admin/system/user",
         "icon_sign": "material-symbols-light:person-2-outline-rounded",
-        "status": 1,
+        "enable": 1,
         "sort": 1,
         "open_type": "",
         "pid": 100,
@@ -213,7 +213,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 1,
         "open_type": "",
         "pid": 116,
@@ -225,7 +225,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 116,
@@ -237,7 +237,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 116,
@@ -249,7 +249,7 @@ RIGHTS_DATA = [
         "type": "auth",
         "url": "",
         "icon_sign": "",
-        "status": 1,
+        "enable": 1,
         "sort": 0,
         "open_type": "",
         "pid": 116,
@@ -261,7 +261,7 @@ RIGHTS_DATA = [
         "type": "path",
         "url": "/admin/system/dict",
         "icon_sign": "material-symbols-light:dictionary-outline-rounded",
-        "status": 1,
+        "enable": 1,
         "sort": 5,
         "open_type": "",
         "pid": 100,
@@ -299,63 +299,63 @@ DEPARTMENT_DATA = [
         "id": 1,
         "name": "集团总部",
         "leader": "集团负责人",
-        "enable": "",
+        "enable": 1,
         "pid": 0,
     },
     {
         "id": 2,
         "name": "济南分公司",
         "leader": "就眠仪式",
-        "enable": "",
+        "enable": 1,
         "pid": 1,
     },
     {
         "id": 3,
         "name": "唐山分公司",
         "leader": "mkg",
-        "enable": "",
+        "enable": 1,
         "pid": 1,
     },
     {
         "id": 4,
         "name": "济南分公司 - 开发部",
         "leader": "就眠仪式",
-        "enable": "",
+        "enable": 1,
         "pid": 4,
     },
     {
         "id": 5,
         "name": "唐山分公司 - 测试部",
         "leader": "mkg",
-        "enable": "",
+        "enable": 1,
         "pid": 5,
     },
     {
         "id": 6,
         "name": "长沙分公司",
         "leader": "正心全栈编程",
-        "enable": "",
+        "enable": 1,
         "pid": 1,
     },
     {
         "id": 7,
         "name": "长沙分公司-VIP 服务中心",
         "leader": "正心全栈编程",
-        "enable": "",
+        "enable": 1,
         "pid": 6,
     },
     {
         "id": 8,
         "name": "长沙分公司 - 招生中心",
         "leader": "正心全栈编程",
-        "enable": "",
+        "enable": 1,
         "pid": 6,
     },
     {
         "id": 9,
         "name": "长沙分公司 - 运营中心",
         "leader": "正心全栈编程",
-        "enable": "",
+        "enable": 1,
         "pid": 6,
     },
 ]
@@ -444,7 +444,7 @@ def register_script(app: Flask):
 
     def test_sql():
         from apps.common.utils.responses import JsonResponse
-        from apps.system.crud import userRepo
+        from apps.system.crud import UserCrud
         from apps.system.orms import UserORM
 
         # exec text sql
@@ -452,9 +452,9 @@ def register_script(app: Flask):
         #     sqa.text("select distinct p_code, p_name from cms_area order by p_code")
         # ).all()
         # print(dict(rets))
-        # from apps.system.crud import userRepo
+        # from apps.system.crud import UserCrud
         #
-        # user: UserORM = userRepo.find_user_by_phone("18273174909")
+        # user: UserORM = UserCrud.find_user_by_phone("18273174909")
         # print(user)
         # print(user.role_list.all())
         # print(user.role_list)
@@ -463,14 +463,14 @@ def register_script(app: Flask):
         # role: RoleORM = roleRepo.get_by_id(role_id)
         # print(role)
         # print(role.permission_list)
-        q = userRepo.get_query_q()
+        q = UserCrud.get_query_q()
         q.order_by(UserORM.create_at.desc())
 
         class Page:
             page = 2
             per_page = 10
 
-        pages = userRepo.paginate(q, page=Page())
+        pages = UserCrud.paginate(q, page=Page())
         ret = []
         for item in pages.items:
             d = item.as_json()
