@@ -1,6 +1,6 @@
 from flask import Blueprint
 
-system_api = Blueprint("system", __name__, url_prefix="/api/v1")  # isort: skip
+system_api = Blueprint("system_api", __name__, url_prefix="/api/v1")  # isort: skip
 
 
 def register_system_api(app):

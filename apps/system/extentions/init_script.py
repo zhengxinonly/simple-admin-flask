@@ -8,10 +8,8 @@ RIGHTS_DATA = [
         "code": "ums:rights",
         "type": "menu",
         "url": "/admin/system",
-        "icon_sign": "material-symbols-light:brightness-5-outline-rounded",
         "enable": 1,
         "sort": 2,
-        "open_type": "",
         "pid": 0,
     },
     {
@@ -20,10 +18,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:list",
         "type": "path",
         "url": "/admin/system/rights",
-        "icon_sign": "material-symbols-light:person-search-outline-rounded",
         "enable": 1,
         "sort": 3,
-        "open_type": "",
         "pid": 100,
     },
     {
@@ -32,10 +28,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:create",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 101,
     },
     {
@@ -44,10 +38,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:update",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 101,
     },
     {
@@ -56,10 +48,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:read",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 101,
     },
     {
@@ -68,10 +58,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:delete",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 101,
     },
     {
@@ -80,10 +68,8 @@ RIGHTS_DATA = [
         "code": "ums:role",
         "type": "path",
         "url": "/admin/system/role",
-        "icon_sign": "material-symbols-light:deployed-code-account-outline-sharp",
         "enable": 1,
         "sort": 2,
-        "open_type": "",
         "pid": 100,
     },
     {
@@ -92,10 +78,8 @@ RIGHTS_DATA = [
         "code": "ums:role:create",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 106,
     },
     {
@@ -104,10 +88,8 @@ RIGHTS_DATA = [
         "code": "ums:role:read",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 106,
     },
     {
@@ -116,10 +98,8 @@ RIGHTS_DATA = [
         "code": "ums:role:update",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 106,
     },
     {
@@ -128,10 +108,8 @@ RIGHTS_DATA = [
         "code": "ums:role:delete",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 106,
     },
     {
@@ -140,10 +118,8 @@ RIGHTS_DATA = [
         "code": "ums:department",
         "type": "path",
         "url": "/admin/system/department",
-        "icon_sign": "material-symbols-light:school-outline-rounded",
         "enable": 1,
         "sort": 4,
-        "open_type": "",
         "pid": 100,
     },
     {
@@ -152,10 +128,8 @@ RIGHTS_DATA = [
         "code": "ums:department:create",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 111,
     },
     {
@@ -164,10 +138,8 @@ RIGHTS_DATA = [
         "code": "ums:department:update",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 111,
     },
     {
@@ -176,10 +148,8 @@ RIGHTS_DATA = [
         "code": "ums:department:delete",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 111,
     },
     {
@@ -188,10 +158,8 @@ RIGHTS_DATA = [
         "code": "ums:department:read",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 111,
     },
     {
@@ -200,10 +168,8 @@ RIGHTS_DATA = [
         "code": "ums:user",
         "type": "path",
         "url": "/admin/system/user",
-        "icon_sign": "material-symbols-light:person-2-outline-rounded",
         "enable": 1,
         "sort": 1,
-        "open_type": "",
         "pid": 100,
     },
     {
@@ -212,10 +178,8 @@ RIGHTS_DATA = [
         "code": "ums:user:create",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 1,
-        "open_type": "",
         "pid": 116,
     },
     {
@@ -224,10 +188,8 @@ RIGHTS_DATA = [
         "code": "ums:user:update",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 116,
     },
     {
@@ -236,10 +198,8 @@ RIGHTS_DATA = [
         "code": "ums:user:read",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 116,
     },
     {
@@ -248,10 +208,8 @@ RIGHTS_DATA = [
         "code": "ums:user:read",
         "type": "auth",
         "url": "",
-        "icon_sign": "",
         "enable": 1,
         "sort": 0,
-        "open_type": "",
         "pid": 116,
     },
     {
@@ -260,10 +218,8 @@ RIGHTS_DATA = [
         "code": "ums:rights:dicts",
         "type": "path",
         "url": "/admin/system/dict",
-        "icon_sign": "material-symbols-light:dictionary-outline-rounded",
         "enable": 1,
         "sort": 5,
-        "open_type": "",
         "pid": 100,
     },
 ]
@@ -364,7 +320,6 @@ DEPARTMENT_DATA = [
 USER_DATA = [
     {
         "id": 1,
-        "nickname": "zhengxinonly",
         "username": "正心全栈编程",
         "password": "123456",
         "mobile": "18675867241",
@@ -375,7 +330,6 @@ USER_DATA = [
     },
     {
         "id": 2,
-        "nickname": "admin",
         "username": "超级管理员",
         "password": "123456",
         "mobile": "15543526531",
@@ -442,8 +396,9 @@ def register_script(app: Flask):
             user.role_list = RoleORM.query.filter(RoleORM.id.in_(id_list)).all()
             db.session.commit()
 
+
     def test_sql():
-        from apps.common.utils.responses import JsonResponse
+        from apps.core.utils.responses import JsonResponse
         from apps.system.crud import UserCrud
         from apps.system.orms import UserORM
 

@@ -4,8 +4,8 @@ import os
 from flask import request
 from werkzeug.datastructures import FileStorage
 
-from apps.common.utils.constant import OSS_URL
-from apps.common.utils.responses import JsonResponse
+from apps.core.utils.constant import OSS_URL
+from apps.core.utils.responses import JsonResponse
 
 from . import system_api
 

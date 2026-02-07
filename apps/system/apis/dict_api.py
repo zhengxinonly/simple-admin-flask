@@ -4,7 +4,7 @@ from flask_sqlalchemy.pagination import Pagination
 from apps.system.extentions import db
 from apps.system.orms import DictsORM
 
-from ...common.utils.responses import JsonResponse
+from ...core.utils.responses import JsonResponse
 from . import system_api
 
 

@@ -4,7 +4,7 @@ import sqlalchemy as sqa
 from sqlalchemy.orm import backref, relationship
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from apps.common.utils import snowflake
+from apps.core.utils import snowflake
 from apps.system.extentions.init_db import BaseORM
 
 

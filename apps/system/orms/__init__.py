@@ -3,7 +3,7 @@ from datetime import datetime
 import sqlalchemy as sqa
 from sqlalchemy.orm import backref, relationship
 
-from apps.common.utils import snowflake
+from apps.core.utils import snowflake
 from apps.system.extentions.init_db import BaseORM, db
 
 from .user import UserORM as UserORM
@@ -64,10 +64,8 @@ class RightsORM(BaseORM):
     type = sqa.Column(sqa.String(30), comment="权限类型")
     url = sqa.Column(sqa.Text, comment="路径地址")
 
-    icon_sign = sqa.Column(sqa.String(128), comment="图标")
     status = sqa.Column(sqa.Boolean, default=True, comment="是否开启")
     sort = sqa.Column(sqa.Integer, default=0)
-    open_type = sqa.Column(sqa.String(128), comment="打开方式")
 
     pid = sqa.Column(
         sqa.Integer, sqa.ForeignKey("ums_rights.id"), default=0, comment="父类编号"
@@ -84,9 +82,7 @@ class RightsORM(BaseORM):
             "name": self.name,
             "type": self.type,
             "path": self.url,
-            "icon": self.icon_sign,
             "sort": self.sort,
-            "openType": self.open_type,
         }
 
 

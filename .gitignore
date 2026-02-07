@@ -14,4 +14,4 @@ migrations
 logs/
 upload/
 instance/
-static/
+prompt.md

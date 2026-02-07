@@ -3,7 +3,7 @@ from copy import deepcopy
 
 from flask_jwt_extended import get_current_user, jwt_required
 
-from ...common.utils.responses import JsonResponse
+from ...core.utils.responses import JsonResponse
 from ..orms import UserORM
 from . import system_api
 

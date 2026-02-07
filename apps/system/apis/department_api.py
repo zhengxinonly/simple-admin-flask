@@ -1,7 +1,7 @@
 from flask import request
 from flask_sqlalchemy.pagination import Pagination
 
-from apps.common.utils.responses import JsonResponse
+from apps.core.utils.responses import JsonResponse
 from apps.system.extentions import db
 from apps.system.orms import DepartmentORM
 
@@ -53,8 +53,8 @@ def create_department():
 def change_department():
     data = request.get_json()
     rid = data["id"]
-    del data["update_at"]
-    del data["id"]
+    data.pop("update_at", None)
+    data.pop("id", None)
 
     department_obj = DepartmentORM.query.get(rid)
     for key, value in data.items():
@@ -91,3 +91,15 @@ def get_department_tree():
             data["children"].append(child_data)
         ret.append(data)
     return JsonResponse().set_body(ret).ok()
+
+
+@system_api.put("/department/status/<int:rid>")
+def change_department_status(rid):
+    data = request.get_json() or {}
+    department_obj = DepartmentORM.query.get(rid)
+    if department_obj is None:
+        return JsonResponse().set_msg("部门不存在").not_found()
+    if "enable" in data:
+        department_obj.enable = bool(data.get("enable"))
+    department_obj.save()
+    return JsonResponse().set_msg("状态更新成功").ok()

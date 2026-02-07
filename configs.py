@@ -23,7 +23,7 @@ class DevelopmentConfig(BaseConfig):
     """开发配置"""
 
     SQLALCHEMY_DATABASE_URI = (
-        "sqlite:///simple_admin_flask.db"
+        "sqlite:///simple_admin_flask.cache.db"
         # "mysql+pymysql://root:123456@127.0.0.1:3306/simple_admin_flask"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False

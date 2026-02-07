@@ -1,6 +1,6 @@
 from sqlalchemy import text
 
-from apps.common.utils.page import Page
+from apps.core.utils.page import Page
 from apps.system.extentions import db
 from apps.system.orms import AreaORM, RoleORM, UserORM
 

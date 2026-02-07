@@ -1,6 +1,6 @@
 from flask import request
 
-from apps.common.utils.responses import JsonResponse
+from apps.core.utils.responses import JsonResponse
 from apps.system.crud import AreaCrud
 
 from . import system_api

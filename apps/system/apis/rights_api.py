@@ -3,7 +3,7 @@ from copy import deepcopy
 from flask import request
 from flask_jwt_extended import get_current_user, jwt_required
 
-from apps.common.utils.responses import JsonResponse
+from apps.core.utils.responses import JsonResponse
 from apps.system.extentions import db
 from apps.system.orms import RightsORM
 
@@ -46,11 +46,11 @@ def get_list_with_treetable():
 @jwt_required()
 def create_rights():
     data = request.get_json()
-    if not data["pid"]:
+    if not data.get("pid"):
         data["pid"] = 0
-    if not data["sort"]:
-        data["sort"] = int(data["sort"])
-    del data["create_at"]
+    if data.get("sort") in ("", None):
+        data["sort"] = 0
+    data.pop("create_at", None)
     rights_obj = RightsORM(**data)
     rights_obj.save()
     return JsonResponse().set_body("新增权限数据成功").ok()
@@ -67,9 +67,7 @@ def change_rights():
     # for key, value in data.items():
     #     setattr(rights_obj, key, value)
     rights_obj.code = data.get("code")
-    rights_obj.icon_sign = data.get("icon_sign")
     rights_obj.name = data.get("name")
-    rights_obj.open_type = data.get("open_type")
     rights_obj.pid = data.get("pid")
     rights_obj.sort = data.get("sort")
     rights_obj.status = data.get("status")
@@ -114,6 +112,19 @@ def get_rights_tree():
     data = tree_dict.get(0)
     data.sort(key=lambda item: item["sort"])
     return JsonResponse().set_body(data).ok()
+
+
+@system_api.put("/rights/status/<int:rid>")
+@jwt_required()
+def change_rights_status(rid):
+    data = request.get_json() or {}
+    rights_obj = RightsORM.query.get(rid)
+    if rights_obj is None:
+        return JsonResponse().set_msg("权限不存在").not_found()
+    if "status" in data:
+        rights_obj.status = bool(data.get("status"))
+    rights_obj.save()
+    return JsonResponse().set_msg("状态更新成功").ok()
 
 
 @system_api.post("/rights/production")

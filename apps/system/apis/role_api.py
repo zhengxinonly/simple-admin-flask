@@ -1,6 +1,6 @@
 from flask import request
 
-from ...common.utils.responses import JsonResponse
+from ...core.utils.responses import JsonResponse
 from ..crud import RoleCrud
 from ..extentions import db
 from ..orms import RightsORM, RoleORM

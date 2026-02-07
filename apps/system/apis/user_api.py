@@ -2,7 +2,7 @@ from flask import request
 
 from apps.system.extentions import db
 
-from ...common.utils.responses import JsonResponse
+from ...core.utils.responses import JsonResponse
 from ..crud import UserCrud
 from ..orms import DepartmentORM, RoleORM, UserORM
 from . import system_api
@@ -14,8 +14,9 @@ def get_users():
 
     q = UserCrud.get_query_q()
 
-    if phone := req_args.get("phone"):
-        q = q.where(UserORM.phone.like(f"%{phone}%"))
+    phone = req_args.get("phone") or req_args.get("mobile")
+    if phone:
+        q = q.where(UserORM.mobile.like(f"%{phone}%"))
     if school_id := req_args.get("school_id"):
         q = q.where(UserORM.school_id == school_id)
     if username := req_args.get("username"):
@@ -63,24 +64,24 @@ def put_user():
 
     user: UserORM = UserCrud.get_by_id(data.get("id"))
 
-    password_hash = data.get("password_hash")
-    del data["password_hash"]
-    if len(password_hash) < 20:
-        user.password = password_hash
+    password_hash = data.pop("password_hash", None)
+    if password_hash:
+        if len(password_hash) < 20:
+            user.password = password_hash
 
     role_ids = data.get("role_ids")
-
-    q = db.select(RoleORM)
-    q = q.where(RoleORM.id.in_(role_ids))
-
-    ret = db.session.execute(q).scalars()
-    user.role_list = ret
+    if role_ids is not None:
+        q = db.select(RoleORM)
+        q = q.where(RoleORM.id.in_(role_ids))
+        ret = db.session.execute(q).scalars()
+        user.role_list = ret
 
     department_ids = data.get("department_ids")
-    q = db.select(DepartmentORM)
-    q = q.where(DepartmentORM.id.in_(department_ids))
-    depts = db.session.execute(q).scalars()
-    user.department_list = depts
+    if department_ids is not None:
+        q = db.select(DepartmentORM)
+        q = q.where(DepartmentORM.id.in_(department_ids))
+        depts = db.session.execute(q).scalars()
+        user.department_list = depts
     user.update(data)
     return JsonResponse().set_msg("修改用户信息成功").ok()
 
@@ -106,6 +107,20 @@ def get_user_role(uid):
 
     wn_role_list = [r.id for r in user.role_list]
     return JsonResponse().set_body(wn_role_list).ok()
+
+
+@system_api.put("/user/user_role/<int:uid>")
+def change_user_role(uid):
+    role_ids = request.get_json().get("role_ids", [])
+    user: UserORM = db.session.execute(
+        db.select(UserORM).where(UserORM.id == uid)
+    ).scalar()
+    q = db.select(RoleORM)
+    q = q.where(RoleORM.id.in_(role_ids))
+    ret = db.session.execute(q).scalars()
+    user.role_list = ret
+    user.save()
+    return JsonResponse().set_msg("授权成功").ok()
 
 
 @system_api.get("/user/tree_select")

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>flask admin layui</title>
+    <link href="/static/layui/css/layui.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/main.css" />
+  </head>
+  <body>
+    <div class="layui-layout layui-layout-admin">
+      <div class="layui-header">
+        <a href="/">
+          <div class="layui-logo layui-hide-xs layui-bg-black">
+            simple admin flask
+          </div>
+        </a>
+        <ul class="layui-nav layui-layout-right">
+          <li class="layui-nav-item layui-hide layui-show-sm-inline-block">
+            <a href="javascript:;">
+              <img
+                src="//unpkg.com/outeres@0.0.10/img/layui/icon-v2.png"
+                class="layui-nav-img"
+              />
+              正心
+            </a>
+            <dl class="layui-nav-child">
+              <dd><a href="javascript:;">个人信息</a></dd>
+              <dd><a href="javascript:;">设置</a></dd>
+              <dd><a href="./login.html">退出</a></dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+      <div class="layui-side layui-bg-black">
+        <div class="layui-side-scroll">
+          <!-- 左侧导航区域（可配合 layui 已有的垂直导航） -->
+          <ul class="layui-nav layui-nav-tree" lay-filter="test">
+            <li class="layui-nav-item layui-nav-itemed">
+              <a class="" href="javascript:;">工作空间</a>
+              <dl class="layui-nav-child">
+                <dd><a href="./dash.html" target="fm">后台首页</a></dd>
+              </dl>
+            </li>
+            <li class="layui-nav-item layui-nav-itemed">
+              <a href="javascript:;">系统管理</a>
+              <dl class="layui-nav-child">
+                <dd><a href="./system/user.html" target="fm">用户管理</a></dd>
+                <dd><a href="./system/role.html" target="fm">角色管理</a></dd>
+                <dd>
+                  <a href="./system/rights.html" target="fm">权限管理</a>
+                </dd>
+                <dd>
+                  <a href="./system/department.html" target="fm">部门管理</a>
+                </dd>
+              </dl>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="layui-body">
+        <!-- 内容主体区域 -->
+        <iframe name="fm" src="./dash.html" frameborder="0"></iframe>
+      </div>
+      <div class="layui-footer">
+        <!-- 底部固定区域 -->
+        版权所有：zhengxinonly.com
+      </div>
+    </div>
+  </body>
+  <script src="/static/layui/layui.js"></script>
+  <script src="/static/js/admin.js"></script>
+</html>

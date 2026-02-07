@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>登录 | simple admin flask</title>
+    <link href="/static/layui/css/layui.css" rel="stylesheet" />
+  </head>
+  <body>
+    <style>
+      .demo-login-container {
+        width: 320px;
+        margin: 200px auto 0;
+      }
+
+      .demo-login-other .layui-icon {
+        position: relative;
+        display: inline-block;
+        margin: 0 2px;
+        top: 2px;
+        font-size: 26px;
+      }
+    </style>
+    <form class="layui-form">
+      <div class="demo-login-container">
+        <div class="layui-form-item">
+          <div class="layui-input-wrap" style="text-align: center">
+            <h2>simple admin flask 登录</h2>
+          </div>
+        </div>
+        <div class="layui-form-item">
+          <div class="layui-input-wrap">
+            <div class="layui-input-prefix">
+              <i class="layui-icon layui-icon-username"></i>
+            </div>
+            <input
+              type="text"
+              name="mobile"
+              lay-verify="required"
+              placeholder="手机号"
+              lay-reqtext="请填写手机号"
+              autocomplete="off"
+              class="layui-input"
+              lay-affix="clear"
+              value="18675867241"
+            />
+          </div>
+        </div>
+        <div class="layui-form-item">
+          <div class="layui-input-wrap">
+            <div class="layui-input-prefix">
+              <i class="layui-icon layui-icon-password"></i>
+            </div>
+            <input
+              type="password"
+              name="password"
+              lay-verify="required"
+              placeholder="密   码"
+              lay-reqtext="请填写密码"
+              autocomplete="off"
+              class="layui-input"
+              lay-affix="eye"
+              value="123456"
+            />
+          </div>
+        </div>
+        <div class="layui-form-item">
+          <input
+            type="checkbox"
+            name="remember"
+            lay-skin="primary"
+            title="记住密码"
+          />
+          <a href="/admin/reset_password.html" style="float: right; margin-top: 7px">
+            忘记密码？点击重置
+          </a>
+        </div>
+        <div class="layui-form-item">
+          <button
+            class="layui-btn layui-btn-fluid"
+            lay-submit
+            lay-filter="login-submit"
+          >
+            登录
+          </button>
+        </div>
+        <div class="layui-form-item demo-login-other" style="float: right">
+          <a href="./register.html">注册帐号</a>
+        </div>
+      </div>
+    </form>
+
+    <script src="/static/layui/layui.js"></script>
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/passport.js"></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 from flask_jwt_extended import JWTManager
 
-from apps.common.utils.response_code import ResponseCodeEnum
-from apps.common.utils.responses import JsonResponse
+from apps.core.utils.response_code import ResponseCodeEnum
+from apps.core.utils.responses import JsonResponse
 from apps.system.orms.user import UserORM
 
 jwt = JWTManager()
