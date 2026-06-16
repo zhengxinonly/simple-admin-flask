@@ -59,10 +59,10 @@ class SnowFlake(object):
         _id = (
             (
                 (timestamp - self.tw_epoch)
-                << (self.worker_id_bits + self.datacenter_id_bits)
+                << (self.worker_id_bits + self.datacenter_id_bits + self.sequence_bits)
             )
-            | (self.datacenter_id << self.worker_id_bits)
-            | self.worker_id << self.sequence_bits
+            | (self.datacenter_id << (self.worker_id_bits + self.sequence_bits))
+            | (self.worker_id << self.sequence_bits)
             | self.sequence
         )  # 使用时间戳、数据中心 ID、工作机器 ID 和序列号生成 ID
         return f"{_id:016d}"  # 返回 64 位长整型 ID 的字符串表示，补齐到 16 位长度

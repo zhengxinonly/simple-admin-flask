@@ -6,8 +6,8 @@
     <link href="/static/layui/css/layui.css" rel="stylesheet" />
   </head>
   <body style="padding: 20px">
-    <form class="layui-form layui-row layui-col-space16">
-      <div class="layui-col-md4">
+    <form class="layui-form layui-row layui-col-space16" lay-filter="user-search-form">
+      <div class="layui-col-md3">
         <div class="layui-input-wrap">
           <div class="layui-input-prefix">
             <i class="layui-icon layui-icon-username"></i>
@@ -23,12 +23,23 @@
           />
         </div>
       </div>
-      <div class="layui-col-md4">
+      <div class="layui-col-md3">
         <div class="layui-input-wrap">
           <input
             type="text"
             name="mobile"
             placeholder="请输入电话"
+            lay-affix="clear"
+            class="layui-input"
+          />
+        </div>
+      </div>
+      <div class="layui-col-md3">
+        <div class="layui-input-wrap">
+          <input
+            type="text"
+            name="email"
+            placeholder="请输入邮箱"
             lay-affix="clear"
             class="layui-input"
           />
@@ -50,7 +61,6 @@
 
     <table class="layui-hide" id="user-table"></table>
 
-    <!-- 工具栏模板 -->
     <script type="text/html" id="user-toolbar">
       <div class="layui-btn-container">
         <button class="layui-btn layui-btn-sm" lay-event="user-toolbar-add">
@@ -58,7 +68,6 @@
         </button>
       </div>
     </script>
-    <!-- 表头某列 templet 属性指向的模板 -->
     <script type="text/html" id="user-tools">
       <a class="layui-btn layui-btn-xs" lay-event="user-tool-edit">编辑</a>
       <a
@@ -92,7 +101,7 @@
             lay-verify="required"
             autocomplete="off"
             class="layui-input"
-            disabled
+            readonly
           />
         </div>
       </div>
@@ -114,7 +123,7 @@
         <div class="layui-input-block">
           <input
             type="password"
-            name="password_hash"
+            name="password"
             placeholder="请输入密码"
             lay-verify="required"
             autocomplete="off"
@@ -175,7 +184,6 @@
       </div>
     </form>
 
-    <!--用户角色授权标签-->
     <form
       class="layui-form"
       id="user-role-form"

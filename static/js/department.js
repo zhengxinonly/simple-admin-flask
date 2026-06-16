@@ -6,7 +6,7 @@ layui.use(function () {
   treeTable.render({
     elem: "#department-table",
     id: "department-table",
-    url: `${api_path}/department`,
+    url: `${api_path}/departments`,
     headers: getAuthHeaders(),
     request: {
       pageName: "page",
@@ -26,8 +26,8 @@ layui.use(function () {
       [
         { type: "checkbox", fixed: "left" },
         { field: "id", title: "ID", width: 60, sort: true },
-        { field: "name", title: "部门名", width: 200 },
-        { field: "leader", title: "管理员", width: 120 },
+        { field: "name", title: "部门名" },
+        { field: "leader", title: "管理员" },
         {
           field: "enable",
           title: "状态",
@@ -40,7 +40,7 @@ layui.use(function () {
             } lay-filter="department-table-switch-enable"/>`;
           },
         },
-        { field: "sort", title: "排序", width: 120 },
+        { field: "sort", title: "排序" },
         { field: "", title: "操作", width: 181, toolbar: "#department-tools" },
       ],
     ],
@@ -61,6 +61,17 @@ layui.use(function () {
     }
   });
 
+  $("form[lay-filter='department-search-form']").on("reset", function () {
+    setTimeout(function () {
+      treeTable.reloadData("department-table", {
+        page: {
+          curr: 1,
+        },
+        where: {},
+      });
+    }, 0);
+  });
+
   treeTable.on("tool(department-table)", function (obj) {
     if (obj.event === "department-tool-edit") {
       form.val("department-form", obj.data);
@@ -72,7 +83,7 @@ layui.use(function () {
       });
     } else if (obj.event === "department-tool-del") {
       $.ajax({
-        url: `${api_path}/department/${obj.data.id}`,
+        url: `${api_path}/departments/${obj.data.id}`,
         type: "DELETE",
         contentType: "application/json",
         headers: getAuthHeaders(),
@@ -98,10 +109,10 @@ layui.use(function () {
     if (field.id == 0) {
       field.id = null;
       method = "POST";
-      url = `${api_path}/department`;
+      url = `${api_path}/departments`;
     } else {
       method = "PUT";
-      url = `${api_path}/department`;
+      url = `${api_path}/departments`;
     }
     $.ajax({
       url: url,
@@ -121,15 +132,25 @@ layui.use(function () {
     return false;
   });
 
-  // 状态开关
+  form.on("submit(department-table-search)", function (data) {
+    let field = data.field;
+    treeTable.reloadData("department-table", {
+      page: {
+        curr: 1,
+      },
+      where: field,
+    });
+    return false;
+  });
+
   form.on("switch(department-table-switch-enable)", function (obj) {
     let deptId = this.value;
     $.ajax({
-      url: `${api_path}/department/status/${deptId}`,
+      url: `${api_path}/departments`,
       type: "PUT",
       contentType: "application/json",
       headers: getAuthHeaders(),
-      data: JSON.stringify({ enable: obj.elem.checked }),
+      data: JSON.stringify({ id: deptId, enable: obj.elem.checked }),
       success: function (res) {
         if (res.code === 200000) {
           let statusText = obj.elem.checked ? "启用" : "禁用";

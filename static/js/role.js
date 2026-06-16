@@ -26,7 +26,7 @@ layui.use(function () {
   table.render({
     elem: "#role-table",
     id: "role-table",
-    url: `${api_path}/role`,
+    url: `${api_path}/roles`,
     headers: getAuthHeaders(),
     request: {
       pageName: "page",
@@ -49,7 +49,6 @@ layui.use(function () {
         { field: "name", title: "角色名" },
         { field: "desc", title: "角色描述" },
         { field: "code", title: "角色标识" },
-        // { field: "permission_ids", title: "权限列表", width: 100 },
         {
           field: "",
           title: "操作",
@@ -63,7 +62,6 @@ layui.use(function () {
   });
 
   table.on("toolbar(role-table)", function (obj) {
-    console.log(obj);
     if (obj.event === "role-toolbar-add") {
       let role_form = $("#role-form");
       role_form[0].reset();
@@ -77,6 +75,17 @@ layui.use(function () {
     }
   });
 
+  $("form[lay-filter='role-search-form']").on("reset", function () {
+    setTimeout(function () {
+      table.reload("role-table", {
+        page: {
+          curr: 1,
+        },
+        where: {},
+      });
+    }, 0);
+  });
+
   table.on("tool(role-table)", function (obj) {
     if (obj.event === "role-tool-edit") {
       form.val("role-form", obj.data);
@@ -88,7 +97,7 @@ layui.use(function () {
       });
     } else if (obj.event === "role-tool-del") {
       $.ajax({
-        url: `${api_path}/role/${obj.data.id}`,
+        url: `${api_path}/roles/${obj.data.id}`,
         type: "DELETE",
         contentType: "application/json",
         headers: getAuthHeaders(),
@@ -100,37 +109,34 @@ layui.use(function () {
           }
         },
       });
-    } else if (obj.event === "role-tool-rights") {
-      //  角色授权 role-tool-detail
+    } else if (obj.event === "role-tool-permissions") {
       role_id = obj.data["id"];
       $.ajax({
-        url: `${api_path}/rights/tree`,
+        url: `${api_path}/permissions/tree`,
         type: "get",
         headers: getAuthHeaders(),
         success: function (ret) {
-          // 渲染组件数据
           function toTreeData(list) {
             return (list || []).map(function (item) {
               return {
                 id: item.id,
-                title: item.label,
+                title: item.name,
                 children: toTreeData(item.children),
               };
             });
           }
           tree.render({
-            elem: "#role-rights-tree",
-            id: "role-rights-tree",
+            elem: "#role-permissions-tree",
+            id: "role-permissions-tree",
             data: toTreeData(ret.data),
             showCheckbox: true,
           });
-          // 获取需要授权角色的权限数据
           $.ajax({
-            url: `${api_path}/role/role_rights/${role_id}`,
+            url: `${api_path}/roles/${role_id}/permissions`,
             type: "get",
             headers: getAuthHeaders(),
             success: function (ret) {
-              tree.setChecked("role-rights-tree", ret.data);
+              tree.setChecked("role-permissions-tree", ret.data);
             },
           });
         },
@@ -138,10 +144,10 @@ layui.use(function () {
 
       layer.open({
         type: 1,
-        title: "授权",
+        title: "权限授权",
         shade: false,
         area: ["500px", "500px"],
-        content: $("#role-rights-form"),
+        content: $("#role-permissions-form"),
       });
     }
   });
@@ -152,10 +158,10 @@ layui.use(function () {
     if (field.id == 0) {
       field.id = null;
       method = "POST";
-      url = `${api_path}/role`;
+      url = `${api_path}/roles`;
     } else {
       method = "PUT";
-      url = `${api_path}/role`;
+      url = `${api_path}/roles`;
     }
     $.ajax({
       url: url,
@@ -175,12 +181,23 @@ layui.use(function () {
     return false;
   });
 
-  form.on("submit(role-rights-submit)", function (data) {
-    let param = tree.getChecked("role-rights-tree"); // 获取选中节点的数据
-    let rights_ids = get_id(param);
+  form.on("submit(role-table-search)", function (data) {
+    let field = data.field;
+    table.reload("role-table", {
+      page: {
+        curr: 1,
+      },
+      where: field,
+    });
+    return false;
+  });
+
+  form.on("submit(role-permissions-submit)", function (data) {
+    let param = tree.getChecked("role-permissions-tree");
+    let permission_ids = get_id(param);
     $.ajax({
-      url: `${api_path}/role/role_rights/${role_id}`,
-      data: JSON.stringify({ rights_ids: rights_ids }),
+      url: `${api_path}/roles/${role_id}/permissions`,
+      data: JSON.stringify({ permission_ids: permission_ids }),
       dataType: "json",
       contentType: "application/json",
       type: "put",

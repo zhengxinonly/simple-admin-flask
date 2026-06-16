@@ -21,12 +21,10 @@
                 src="//unpkg.com/outeres@0.0.10/img/layui/icon-v2.png"
                 class="layui-nav-img"
               />
-              正心
+              <span id="header-username">用户</span>
             </a>
             <dl class="layui-nav-child">
-              <dd><a href="javascript:;">个人信息</a></dd>
-              <dd><a href="javascript:;">设置</a></dd>
-              <dd><a href="./login.html">退出</a></dd>
+              <dd><a id="logout" href="/admin/login.html">退出</a></dd>
             </dl>
           </li>
         </ul>
@@ -47,7 +45,9 @@
                 <dd><a href="./system/user.html" target="fm">用户管理</a></dd>
                 <dd><a href="./system/role.html" target="fm">角色管理</a></dd>
                 <dd>
-                  <a href="./system/rights.html" target="fm">权限管理</a>
+                  <a href="./system/permissions.html" target="fm">
+                    权限管理
+                  </a>
                 </dd>
                 <dd>
                   <a href="./system/department.html" target="fm">部门管理</a>

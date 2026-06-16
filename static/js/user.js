@@ -11,7 +11,7 @@ layui.use(function () {
   table.render({
     elem: "#user-table",
     id: "user-table",
-    url: `${api_path}/user`,
+    url: `${api_path}/users`,
     headers: getAuthHeaders(),
     request: {
       pageName: "page",
@@ -67,6 +67,17 @@ layui.use(function () {
     }
   });
 
+  $("form[lay-filter='user-search-form']").on("reset", function () {
+    setTimeout(function () {
+      table.reload("user-table", {
+        page: {
+          curr: 1,
+        },
+        where: {},
+      });
+    }, 0);
+  });
+
   table.on("tool(user-table)", function (obj) {
     if (obj.event === "user-tool-edit") {
       form.val("user-form", obj.data);
@@ -78,7 +89,7 @@ layui.use(function () {
       });
     } else if (obj.event === "user-tool-del") {
       $.ajax({
-        url: `${api_path}/user/${obj.data.id}`,
+        url: `${api_path}/users/${obj.data.id}`,
         type: "DELETE",
         contentType: "application/json",
         headers: getAuthHeaders(),
@@ -93,7 +104,7 @@ layui.use(function () {
     } else if (obj.event === "user-tool-role") {
       user_id = obj.data["id"];
       $.ajax({
-        url: `${api_path}/role/tree_select`,
+        url: `${api_path}/roles/tree-select`,
         type: "get",
         headers: getAuthHeaders(),
         success: function (ret) {
@@ -107,9 +118,8 @@ layui.use(function () {
             data: data,
             showCheckbox: true,
           });
-          // TODO 请求获取当前用户的权限
           $.ajax({
-            url: `${api_path}/user/user_role/${user_id}`,
+            url: `${api_path}/users/${user_id}/roles`,
             type: "get",
             headers: getAuthHeaders(),
             success: function (ret) {
@@ -118,7 +128,6 @@ layui.use(function () {
           });
         },
       });
-      // 用户授权
       layer.open({
         type: 1,
         title: "用户授权",
@@ -129,30 +138,27 @@ layui.use(function () {
     }
   });
 
-  // 搜索表单提交
   form.on("submit(user-table-search)", function (data) {
-    let field = data.field; // 获得表单字段
-    // 执行搜索重载
+    let field = data.field;
     table.reload("user-table", {
       page: {
-        curr: 1, // 重新从第 1 页开始
+        curr: 1,
       },
-      where: field, // 搜索的字段
+      where: field,
     });
-    return false; // 阻止默认 form 跳转
+    return false;
   });
 
-  // 新增、修改表单提交
   form.on("submit(user-form-submit)", function (data) {
     let field = data.field;
     let method, url;
     if (field.id == 0) {
       field.id = null;
       method = "POST";
-      url = `${api_path}/user`;
+      url = `${api_path}/users`;
     } else {
       method = "PUT";
-      url = `${api_path}/user`;
+      url = `${api_path}/users`;
     }
 
     $.ajax({
@@ -189,10 +195,10 @@ layui.use(function () {
   }
 
   form.on("submit(user-role-submit)", function (data) {
-    let param = tree.getChecked("user-role-tree"); // 获取选中节点的数据
+    let param = tree.getChecked("user-role-tree");
     let role_ids = get_id(param);
     $.ajax({
-      url: `${api_path}/user/user_role/${user_id}`,
+      url: `${api_path}/users/${user_id}/roles`,
       data: JSON.stringify({ role_ids: role_ids }),
       dataType: "json",
       contentType: "application/json",

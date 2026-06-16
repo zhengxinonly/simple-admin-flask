@@ -154,3 +154,8 @@ message = "请输入详细描述（可选）："
 type = "input"
 name = "footer"
 message = "请输入需要关闭的 issue（可选）："
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.16",
+]
